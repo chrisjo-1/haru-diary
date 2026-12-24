@@ -1,0 +1,10 @@
+node_modules
+.next
+.env*.local
+.env
+.vercel
+# 빌드할 때 scripts/make-icons.mjs가 만든다
+public/icon-192.png
+public/icon-512.png
+app/apple-icon.png
+next-env.d.ts

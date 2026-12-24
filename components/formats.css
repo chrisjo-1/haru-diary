@@ -1,0 +1,57 @@
+/* 일기 형식(일기·편지·질문) 선택과 편지지·질문 화면. 밝은 테마 전용. */
+.fmt{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--rule);border-radius:12px}
+.fmt button{border:0;background:transparent;border-radius:9px;padding:8px 4px;font:inherit;font-size:14px;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:6px}
+.fmt button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fmt button[aria-checked="true"]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(28,34,51,.08)}
+
+/* 편지지 */
+.sheet.letter{background:#fffaf1;border-color:#efe2c6;box-shadow:0 6px 22px rgba(160,120,40,.08)}
+.sheet.letter textarea{background:repeating-linear-gradient(to bottom,transparent 0 31px,#f1e3c4 31px 32px);background-attachment:local;background-position:0 14px;color:#3b3222;min-height:260px;padding-inline:24px}
+.sheet.letter textarea::placeholder{color:#c2b392}
+.letter-to{display:flex;align-items:baseline;gap:8px;padding:18px 24px 4px;font-family:var(--display);font-size:18px;color:#3b3222}
+.letter-to input{flex:1;min-width:0;border:0;border-bottom:1px solid #e3d2ac;background:transparent;font:inherit;color:inherit;padding:2px 4px;outline:none}
+.letter-to input:focus{border-bottom-color:#b88a2e}
+.letter-to input::placeholder{color:#c2b392}
+.letter-from{text-align:right;padding:4px 24px 16px;font-family:var(--display);font-size:16px;color:#6b5a3a}
+.sheet.letter .sheet-foot{background:#fffdf8;border-top-color:#efe2c6}
+
+/* 질문에 답하기 */
+.qa-q{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:16px 18px;background:var(--accent-soft);border-radius:var(--r)}
+.qa-q q{font-family:var(--display);font-size:19px;line-height:1.5;quotes:none;color:var(--ink)}
+.qa-q q::before{content:"Q. ";color:var(--accent);font-weight:700}
+.sheet.qa textarea::placeholder{color:#a9afc0}
+.fmt-tag{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+
+/* ---------- 아기자기한 요소: 빈 화면 그림, 저장 도장, 달력 아이콘, 편지 장식 ---------- */
+.empty-art{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:28px 12px 12px}
+.empty-art p{font-family:var(--display);font-size:16px;color:var(--ink)}
+.empty-art p.muted{font-family:var(--body);font-size:13px;color:var(--sub)}
+.doodle{width:120px;height:96px;fill:none;stroke:#8fa0e6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.doodle .fill{fill:#8fa0e6;stroke:none}
+.doodle .soft{stroke:#c9d2f5}
+.doodle .spark{fill:#ffd66b;stroke:none}
+
+.sheet{position:relative}
+.done-stamp{position:absolute;right:18px;bottom:74px;z-index:2;pointer-events:none;padding:6px 10px;border:2px solid #e2725b;border-radius:10px;color:#e2725b;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.04em;background:rgba(255,255,255,.7);transform:rotate(-10deg);animation:stamp 2.2s ease forwards}
+@keyframes stamp{0%{opacity:0;transform:rotate(-10deg) scale(1.7)}14%{opacity:1;transform:rotate(-10deg) scale(.95)}22%{transform:rotate(-10deg) scale(1)}78%{opacity:1}100%{opacity:0;transform:rotate(-10deg) scale(1)}}
+
+.day .dicon{width:13px;height:13px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.day:disabled .dicon{stroke:#c3c8d6}
+
+.sheet.letter .letter-to{padding-right:76px}
+.postage{position:absolute;right:16px;top:12px;width:40px;height:48px;transform:rotate(6deg);fill:#fff;stroke:#e9b9a8;stroke-width:1.4}
+.postage .perf{stroke-dasharray:2.4 2.6;fill:#fffaf1}
+.postage .heart{fill:#f4a79a;stroke:none}
+.letter-from{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.seal{width:24px;height:24px;flex:none}
+.seal circle{fill:#e98a7a}
+.seal path{fill:#fff4ef}
+
+@keyframes stampfade{0%,78%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.done-stamp{animation:stampfade 2.2s linear forwards}}
+.sheet.letter .done-stamp{bottom:130px}
+.tabbar div{grid-template-columns:repeat(5,1fr)}
+.acc-box{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.acc-box.warn{border-color:#f1c4b4;background:#fff8f5}
+.acc-box .field{box-sizing:border-box;width:100%;max-width:100%}
+.acc-leave{align-self:flex-start;margin-top:10px;padding:4px 0;background:none;border:0;font:inherit;font-size:13px;color:var(--sub);text-decoration:underline;cursor:pointer}
